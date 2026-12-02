@@ -40,6 +40,7 @@ int  handle_redirection(char *argv[], int size);
 void handle_piping(char *cmd1[], char *cmd2[]);
 //execution for external command
 void external_execution(char *cmd[]);
+void execution(char *argv[], int size);
 
 //Built-in command
 void cp_exec(char *cmd[], int size);

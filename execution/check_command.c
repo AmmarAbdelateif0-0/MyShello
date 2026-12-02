@@ -4,7 +4,7 @@ void error_exec() {
     perror("Command failed");
 }
 
-void exexction(char *argv[], int size) {
+void execution(char *argv[], int size) {
     // Check for piping
     
     int pipe_pos = -1;

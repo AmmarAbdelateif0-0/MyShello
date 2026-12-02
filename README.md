@@ -1,83 +1,100 @@
 # MyShello
 
-Welcome to the **MyShello** repository! This project is part of the **MyShello** shell implementation .
-## Overview
-
-This myshell is a command-line interpreter designed to handle various internal commands, execute external commands, and manage environment variables. It includes features such as process history and command type determination.
+A lightweight Unix-like command-line shell implemented in C. **MyShello** supports built-in commands, external program execution via `PATH`, I/O redirection, command piping, and Linux system inspection utilities.
 
 ## Features
 
-- *Internal Commands: Includes built-in commands such as **" mypwd, myecho, mycp, mymv, mycd, myenvir, exit, and help  "*.
+- **Built-in Commands:** Includes directory navigation, file operations, environment inspection, and system status commands (with `my*` aliases for core utilities).
+- **External Command Execution:** Runs system binaries found in `PATH` using `fork` and `execvp`.
+- **I/O Redirection:** Supports standard input, output, append, and standard error redirection (`<`, `>`, `>>`, `2>`).
+- **Piping:** Connects the output of one command to the input of another (`cmd1 | cmd2`).
+- **Home Directory Expansion in `cd`:** Supports `cd` (no arguments), `cd ~`, and `cd ~/path` via `$HOME`.
+- **Linux System Monitoring:** Built-in `free` and `uptime` commands reading directly from `/proc/meminfo` and `/proc/uptime`.
 
-- *External Commands*: Executes commands available in the system's PATH.
+## Supported Built-in Commands
 
-- *Command Type*: Determines if a command is internal, external, or unknown.
+| Command | Alias | Usage | Description |
+| :--- | :--- | :--- | :--- |
+| `cd` | `mycd` | `cd [directory]` | Change the current working directory (`cd` or `cd ~` navigates to `$HOME`) |
+| `pwd` | `mypwd` | `pwd` | Print the current working directory |
+| `echo` | `myecho` | `echo [text...]` | Display arguments to standard output |
+| `cp` | `mycp` | `cp <source> <destination>` | Copy/rename a file |
+| `mv` | `mymv` | `mv <source> <destination>` | Move or rename a file |
+| `envir` | `myenvir` | `envir [variable]` | Print all environment variables, or the value of a specific variable |
+| `type` | — | `type <command>` | Check whether a command is a built-in or external command |
+| `free` | — | `free` | Display RAM and swap usage (MB) from `/proc/meminfo` |
+| `uptime` | — | `uptime` | Display system uptime and idle time from `/proc/uptime` |
+| `help` | — | `help` | Display the list of built-in commands |
+| `exit` | — | `exit` | Terminate the shell session |
 
-- *Environment Variables*: Prints the value of a specified environment variable if it exists.
+## Project Structure
 
-## Built-in Commands List
-
-Here is a list of the built-in commands currently supported:
-
-1. **cd**: Change the current working directory.
-2. **exit**: Terminate the shell session.
-3. **echo**: Display a line of text or a variable's value.
-4. **pwd**: Print the current working directory.
-5. **help**: Display a list of available built-in commands and their usage.
-6. **envir**: Display or modify environment variables.
-7. **free**: display memory usage (RAM and swap) on Linux systems.
-6. **cp**:  copy files or directories from one location to another.
-7. **mv**:  used to move or rename files or directories.
-6. **type**: determine how a command is interpreted (e.g., whether it is a built-in command, an alias, or an external program).
-7. **uptime**: shows how long the system has been running, the number of users, and the system load averages.
+```text
+MyShello/
+├── Built-in_Command/     # Built-in command implementations (cd, cp, mv, echo, envir, pwd, type, free, uptime, help)
+├── execution/            # Command dispatcher and pipe detection (check_command.c)
+├── external_command/     # External command execution via fork/execvp
+├── pipe/                 # Pipe handling (handle_piping)
+├── redirection/          # I/O redirection handling (<, >, >>, 2>)
+├── shell/                # Main shell loop and shared header (shell.c, shell.h)
+└── makefile              # Build configuration
+```
 
 ## Getting Started
 
 ### Prerequisites
 
-- A C compiler (e.g., GCC, Clang)
-- Basic knowledge of shell scripting and C programming
-- A Unix-like operating system (Linux, macOS, etc.) or Windows with WSL
+- **OS:** Linux (required for `/proc/meminfo` and `/proc/uptime` used by `free` and `uptime`)
+- **Compiler:** `gcc`
+- **Build Tool:** `make`
 
-### Installation
+### Build & Run
 
 1. Clone the repository:
    ```bash
    git clone https://github.com/AmmarAbdelateif0-0/MyShello.git
-
-2. Navigate to the `MyShello` directory:
-    ```bash
    cd MyShello
-    ```
-3. Compile the source code:
-    ```bash
-    make
-    ```
-4. Run the shell:
-    ```bash
-    ./myshello
-    ```
+   ```
 
-### Usage
-Once the shell is running, you can start using the built-in commands. For example:
-
-* Change directory:
+2. Compile the project:
    ```bash
-    cd /path/to/directory
-    ```
-* Print the current working directory::
-    ```bash
-    pwd
-    ```
-* Display a message:
-    ```bash
-    echo "Hello, World!"
-    ```
-* Exit the shell:
-    ```bash
-    exit
-    ```
-* shows how long the system has been running:
-    ```bash
-    uptime
-    ```
+   make
+   ```
+
+3. Start the shell:
+   ```bash
+   ./shello
+   ```
+
+## Usage Examples
+
+```bash
+# Navigation
+cd ~/Desktop
+pwd
+cd
+
+# Environment variables
+envir
+envir HOME
+
+# File operations & output
+echo "Hello, World!"
+cp source.txt dest.txt
+mv dest.txt renamed.txt
+
+# Redirection and piping
+ls -la > files.txt
+echo "appended line" >> files.txt
+ls /nonexistent 2> errors.log
+ls -l | wc -l
+
+# System info & command lookup
+free
+uptime
+type mycd
+type ls
+
+# Exit the shell
+exit
+```
