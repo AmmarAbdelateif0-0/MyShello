@@ -10,8 +10,8 @@ void handle_piping(char *cmd1[], char *cmd2[]) {
     }
 
     // Second child process for cmd1
-    if(is_internal_command(cmd1)){
-    	exexction(cmd1,2);
+    if(is_internal_command(cmd1[0])){
+    	execution(cmd1,2);
     }
     else{
     pid1 = fork();

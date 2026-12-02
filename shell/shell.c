@@ -67,7 +67,7 @@ int main(void) {
             if (handle_redirection(argv, count)) {
                 continue;
             }
-            exexction(argv, count);
+            execution(argv, count);
         }
 
         // Clean up
